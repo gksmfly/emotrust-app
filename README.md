@@ -1,26 +1,99 @@
-# emotrust-app
+# EmoTrust — Emotion-Based Trust Recovery Platform
 
-감정 기반 신뢰 회복 플랫폼  
-GPT-4를 이용한 감정·진정성 분석 + 블록체인/토큰 시스템 도입 예정
+> **TL;DR**: A mobile platform that analyzes emotional authenticity in written messages using GPT-4 and a KoBERT regression model, producing a trust score that reflects sincerity rather than surface-level sentiment.
 
 ---
-## 📦 프로젝트 구조
+
+## Problem Statement
+
+In interpersonal conflict resolution, generic sentiment analysis ("positive" vs. "negative") fails to capture whether an expression of emotion is genuine — a critical distinction in trust rebuilding.
+
+- Existing sentiment tools classify polarity but not authenticity
+- Trust recovery requires measurable, explainable evidence of emotional sincerity over time
+- A mobile-first interface lowers the barrier for non-technical users to engage with the analysis
+
+---
+
+## Approach
+
+- **Two-stage scoring**: GPT-4 performs open-ended emotion and authenticity analysis in natural language; KoBERT regression converts that into a continuous trust score (0–1), separating linguistic understanding from score calibration
+- **Why KoBERT for regression?** Pre-trained on Korean text, it captures the semantic nuance of Korean emotional expression better than multilingual alternatives; fine-tuned as a regression head on domain-specific trust assessment data
+- **Blockchain token system (planned)**: Trust scores accumulated over time would be recorded on-chain to create a tamper-proof history of trust recovery progress
+
+---
+
+## Key Results
+
+| Component | Detail |
+|-----------|--------|
+| Emotion analysis | GPT-4 (OpenAI API) — open-ended, multi-dimensional |
+| Trust scoring | KoBERT regression model (`kobert_regression.pt`) |
+| Platform | iOS + Android via Expo |
+| Blockchain | web3.py v6.17.0, eth-account (simulated, not yet deployed) |
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React Native, Expo |
+| Backend | FastAPI, uvicorn, Python |
+| LLM | OpenAI GPT-4 |
+| ML Model | KoBERT (fine-tuned regression, PyTorch) |
+| Blockchain | web3.py v6.17.0, eth-account |
+| Document Processing | PyMuPDF (pymupdf ≥ 1.20.0) |
+
+---
+
+## Project Structure
+
+```
 emotrust-app/
-├── frontend/ # Expo 기반 모바일 앱 (React Native)
-├── backend/ # FastAPI 백엔드 (OpenAI GPT 분석)
+├── backend/         # FastAPI server — GPT-4 + KoBERT inference endpoints
+├── frontend/        # React Native + Expo mobile app
+└── data/
+    └── kobert_regression.pt   # Fine-tuned model (download separately)
+```
 
-## 🚀 실행 방법
+---
 
-### ✅ 백엔드 실행
+## Getting Started
 
 ```bash
+# Backend
 cd backend
+pip install -r requirements.txt
+# .env: OPENAI_API_KEY=your_key
 uvicorn main:app --reload
-.env 파일 필요:
-OPENAI_API_KEY=your_openai_api_key
 
-## 모델 다운로드
+# Download KoBERT model
+# https://drive.google.com/file/d/1AKTZDQAEtLW9OHQA9hH5rGyYPJdcZcKb/view
+# Place at: backend/data/kobert_regression.pt
 
-학습된 KoBERT 모델(`kobert_regression.pt`)은 아래 링크에서 다운로드할 수 있습니다:
-👉 [Google Drive 링크](https://drive.google.com/file/d/1AKTZDQAEtLW9OHQA9hH5rGyYPJdcZcKb/view?usp=share_link)
-> 다운로드 후 `backend/data/kobert_regression.pt`에 위치시켜 주세요.
+# Frontend
+cd frontend
+npm install
+npx expo start
+```
+
+---
+
+## Limitations & Future Work
+
+- KoBERT regression is trained on limited domain data; trust score calibration needs validation on a broader dataset
+- Blockchain integration is currently simulated — on-chain deployment requires gas cost design decisions
+- Future: longitudinal trust tracking dashboard; multi-turn conversation context for scoring
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+## Author
+
+**Seoyeon Kim** | Undergraduate Researcher  
+[GitHub](https://github.com/gksmfly) · [Email](mailto:gimhaneul24@gmail.com)
